@@ -1,0 +1,8 @@
+email_usuario;perfil;id_filial
+diretoria@distribuidora.example;Diretoria;
+financeiro.corporativo@distribuidora.example;Diretoria;
+gerente.sudeste@distribuidora.example;Gerente_Regional;1
+gerente.sul@distribuidora.example;Gerente_Regional;2
+gerente.nordeste@distribuidora.example;Gerente_Regional;3
+gerente.interino@distribuidora.example;Gerente_Regional;2
+gerente.interino@distribuidora.example;Gerente_Regional;3

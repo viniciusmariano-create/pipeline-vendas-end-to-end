@@ -20,32 +20,31 @@ CAP = AQUI / "capturas"
 LARGURA, ALTURA = 1080, 1350
 
 CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 1080px; height: 1350px; }
-body { font-family: 'Geist', 'Segoe UI', Arial, sans-serif; background: #F6F6FA; color: #14151C; overflow: hidden; position: relative; }
-.pad { padding: 72px 70px 0 70px; }
-.tag { font-size: 22px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #5B5BD6; }
-h1 { font-size: 52px; line-height: 1.08; font-weight: 750; letter-spacing: -.02em; margin-top: 18px; text-wrap: balance; }
-h2 { font-size: 50px; line-height: 1.08; font-weight: 750; letter-spacing: -.02em; margin-top: 14px; text-wrap: balance; }
+body { font-family: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; background: #F6F6FA; color: #14151C; overflow: hidden; position: relative; }
+.pad { padding: 84px 70px 0 70px; }
+h1 { font-size: 60px; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: 50px; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
 .stats { display: flex; gap: 16px; margin-top: 26px; }
-.stats .card { flex: 1; padding: 18px 22px; }
+.stats .card { flex: 1; padding: 18px 18px; }
 .stats .f { font-size: 23px; font-weight: 600; color: #50515F; }
-.stats .v { font-size: 36px; font-weight: 750; margin-top: 4px; letter-spacing: -.02em; }
+.stats .v { font-size: 31px; font-weight: 700; white-space: nowrap; margin-top: 4px; letter-spacing: -.02em; }
 .stats .v i { font-style: normal; color: #9A9BAA; font-weight: 500; }
 .stats .d { font-size: 22px; color: #B42318; font-weight: 600; margin-top: 2px; }
-.chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-.chips span { background: #fff; border: 2px solid #E4E4EC; border-radius: 999px; padding: 10px 22px; font-size: 24px; font-weight: 600; color: #3E3F52; }
-ul.pontos.grande li { font-size: 31px; margin-bottom: 26px; padding-left: 46px; }
-ul.pontos.grande li::before { top: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+.chips span { background: #fff; border: 2px solid #E4E4EC; border-radius: 999px; padding: 10px 18px; font-size: 23px; font-weight: 600; color: #3E3F52; }
+ul.pontos.grande li { font-size: 34px; margin-bottom: 30px; padding-left: 50px; }
+ul.pontos.grande li::before { top: 16px; }
 p.lead { font-size: 28px; line-height: 1.35; color: #3E3F52; margin-top: 22px; }
 .card { background: #fff; border: 2px solid #E4E4EC; border-radius: 24px; }
 .shot { border-radius: 20px; border: 2px solid #E4E4EC; background: #fff; display: block; }
 .rodape { position: absolute; left: 70px; right: 70px; bottom: 42px; display: flex; justify-content: space-between;
           font-size: 21px; color: #6B6C7B; }
 .rodape b { color: #5B5BD6; font-weight: 600; }
-.num { font-size: 150px; line-height: 1; font-weight: 800; letter-spacing: -.04em; color: #5B5BD6; }
-.chip { display: inline-block; padding: 8px 20px; border-radius: 999px; font-size: 24px; font-weight: 650; }
+.num { font-size: 150px; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: #5B5BD6; }
+.chip { display: inline-block; padding: 8px 20px; border-radius: 999px; font-size: 24px; font-weight: 600; }
 .chip.dir { background: #E8E8FA; color: #3B3BA6; }
 .chip.sul { background: #DDF3EE; color: #0B6B5D; }
 .flow { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 34px; }
@@ -53,7 +52,7 @@ p.lead { font-size: 28px; line-height: 1.35; color: #3E3F52; margin-top: 22px; }
 .camada .ponto { width: 18px; height: 18px; border-radius: 50%; flex: none; }
 .camada .t { font-size: 30px; font-weight: 700; }
 .camada .d { font-size: 23px; color: #50515F; margin-top: 3px; line-height: 1.25; }
-.camada .n { margin-left: auto; text-align: right; font-size: 38px; font-weight: 750; color: #14151C; flex: none; }
+.camada .n { margin-left: auto; text-align: right; font-size: 38px; font-weight: 700; color: #14151C; flex: none; }
 .camada .n small { display: block; font-size: 19px; font-weight: 500; color: #6B6C7B; }
 .seta { text-align: center; color: #9A9BAA; font-size: 32px; height: 48px; line-height: 48px; }
 .origem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -65,7 +64,7 @@ ul.pontos li { font-size: 27px; line-height: 1.32; color: #2A2B38; padding-left:
 ul.pontos li::before { content: ''; position: absolute; left: 4px; top: 12px; width: 16px; height: 16px; border-radius: 5px; background: #5B5BD6; }
 .dest { background: #5B5BD6; color: #fff; border-radius: 22px; padding: 26px 32px; font-size: 30px; line-height: 1.3; font-weight: 600; }
 .dest span { opacity: .8; font-weight: 500; }
-pre { font-family: 'Geist Mono', Consolas, monospace; font-size: 22px; line-height: 1.45; background: #14151C; color: #E7E8F2;
+pre { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 22px; line-height: 1.45; background: #14151C; color: #E7E8F2;
       border-radius: 20px; padding: 28px 32px; }
 pre .k { color: #9DA2FF; } pre .c { color: #7C7E92; } pre .s { color: #7FE0C8; }
 """
@@ -80,10 +79,10 @@ def rodape(n: int, total: int, texto: str = "Pipeline de vendas de ponta a ponta
 
 
 def preparar_capa() -> Path:
-    """Recorta o cabeçalho do Streamlit (botão Deploy) da captura da visão executiva."""
+    """Tira as margens em branco da captura da visão executiva."""
     destino = CAP / "executiva_capa.png"
     img = Image.open(CAP / "executiva_pagina.png")
-    img.crop((100, 120, 2300, 2200)).save(destino)
+    img.crop((100, 56, 2290, 2110)).save(destino)
     # só o gráfico de quarentena (sem os três indicadores ao lado), para o texto ficar legível no slide
     Image.open(CAP / "governanca_quarentena.png").crop((0, 0, 1245, 738)).save(CAP / "governanca_quarentena_grafico.png")
     return destino
@@ -97,17 +96,15 @@ def slides() -> list[str]:
     # 1. Capa
     s.append(pagina(f"""
       <div class='pad'>
-        <div class='tag'>Projeto de portfólio · dados sintéticos</div>
         <h1>Um dashboard bonito com dado sujo ou sem controle de acesso só espalha decisão errada mais rápido.</h1>
       </div>
       <img class='shot' src='capturas/{capa}' style='position:absolute; left:90px; top:400px; width:900px;'>
-      {rodape(1, total, "Do arquivo de ERP ao dashboard com acesso por filial")}
+      {rodape(1, total, "Projeto de portfólio · dados sintéticos")}
     """))
 
     # 2. Arquitetura
     s.append(pagina(f"""
       <div class='pad'>
-        <div class='tag'>O caminho do dado</div>
         <h2>Três ERPs, três formatos, um modelo só</h2>
         <div class='flow'>
           <div class='origem'>
@@ -143,8 +140,7 @@ def slides() -> list[str]:
     # 3. Quarentena
     s.append(pagina(f"""
       <div class='pad'>
-        <div class='tag'>Decisão 1 · quarentena</div>
-        <h2>Dado ruim não some e não derruba a carga</h2>
+        <h2>1. Dado ruim não some e não derruba a carga</h2>
         <div style='display:flex; align-items:flex-end; gap:30px; margin-top:34px'>
           <div class='num'>1.799</div>
           <div style='font-size:28px; line-height:1.3; color:#3E3F52; padding-bottom:14px'>linhas de item ficaram fora da Silver.<br>Cada uma tem motivo e registro original.</div>
@@ -161,8 +157,7 @@ def slides() -> list[str]:
     # 4. Margem / modelo
     s.append(pagina(f"""
       <div class='pad'>
-        <div class='tag'>Decisão 2 · modelo e regra única</div>
-        <h2>A margem de cada filial não era comparável</h2>
+        <h2>2. A margem de cada filial não era comparável</h2>
         <p class='lead'>Cada filial calculava imposto e devolução do seu jeito. Com uma regra única, o Nordeste cai de <b>14,6%</b> para <b>12,8%</b>.</p>
         <img class='shot' src='capturas/governanca_reconciliacao.png' style='width:940px; margin-top:30px'>
         <div class='stats'>
@@ -182,8 +177,7 @@ def slides() -> list[str]:
     # 5. RLS
     s.append(pagina(f"""
       <div class='pad'>
-        <div class='tag'>Decisão 3 · acesso por filial</div>
-        <h2>O banco decide quem vê o quê</h2>
+        <h2>3. O banco decide quem vê o quê</h2>
         <div class='card' style='margin-top:30px; padding:22px 24px 26px'>
           <span class='chip dir'>Diretoria</span>
           <img src='capturas/executiva_indicadores_diretoria.png' style='width:100%; margin-top:16px; display:block'>
@@ -194,10 +188,13 @@ def slides() -> list[str]:
           <img src='capturas/executiva_indicadores_sul.png' style='width:100%; margin-top:16px; display:block'>
           <img src='capturas/governanca_acesso_sul.png' style='width:100%; margin-top:12px; display:block'>
         </div>
-        <p style='font-size:26px; line-height:1.35; color:#2A2B38; margin-top:24px'>Mesma página, mesmo código. O RLS do PostgreSQL filtra as linhas antes de qualquer gráfico.</p>
+        <pre style='margin-top:24px'><span class='k'>CREATE POLICY</span> rls_filial <span class='k'>ON</span> gold.fato_vendas
+  <span class='k'>FOR SELECT TO</span> bi_leitor
+  <span class='k'>USING</span> (id_filial <span class='k'>IN</span> (<span class='k'>SELECT</span> gold.fn_filiais_permitidas()));</pre>
+        <p style='font-size:27px; line-height:1.35; color:#2A2B38; margin-top:24px'>Mesma página, mesmo código. O RLS do PostgreSQL filtra as linhas antes de qualquer gráfico.</p>
         <ul class='pontos' style='margin-top:16px'>
-          <li style='font-size:24px; margin-bottom:8px'>Pedir outra filial retorna vazio (testado)</li>
-          <li style='font-size:24px; margin-bottom:8px'>E-mail sem cadastro não vê nada</li>
+          <li style='font-size:25px; margin-bottom:8px'>Pedir outra filial retorna vazio (testado)</li>
+          <li style='font-size:25px; margin-bottom:8px'>E-mail sem cadastro não vê nada</li>
         </ul>
       </div>
       {rodape(5, total)}
@@ -206,14 +203,13 @@ def slides() -> list[str]:
     # 6. Curva ABC
     s.append(pagina(f"""
       <div class='pad'>
-        <div class='tag'>Bônus · Curva ABC pela margem</div>
-        <h2>Quem mais vende nem sempre é quem mais lucra</h2>
+        <h2>Bônus: quem mais vende nem sempre é quem mais lucra</h2>
         <img class='shot' src='capturas/rentabilidade_indicadores.png' style='width:940px; margin-top:30px'>
         <img class='shot' src='capturas/rentabilidade_dispersao.png' style='width:940px; margin-top:22px'>
-        <div class='dest' style='margin-top:26px'>Pallet plástico: <b>1º em volume e 92º em margem</b> <span>(1,2%)</span></div>
-        <ul class='pontos' style='margin-top:30px'>
-          <li style='font-size:25px; margin-bottom:10px'><b>Classe A:</b> produtos que somam até 80% da margem positiva</li>
-          <li style='font-size:25px; margin-bottom:10px'><b>Falso campeão:</b> top 20% em volume, com margem abaixo de metade da média</li>
+        <div class='dest' style='margin-top:34px'>Pallet plástico: <b>1º em volume e 92º em margem</b> <span>(1,2%)</span></div>
+        <ul class='pontos' style='margin-top:38px'>
+          <li style='font-size:28px; margin-bottom:16px'><b>Classe A:</b> produtos que somam até 80% da margem positiva</li>
+          <li style='font-size:28px; margin-bottom:16px'><b>Falso campeão:</b> top 20% em volume, com margem abaixo de metade da média</li>
         </ul>
       </div>
       {rodape(6, total)}
@@ -222,7 +218,6 @@ def slides() -> list[str]:
     # 7. Fechamento
     s.append(pagina(f"""
       <div class='pad'>
-        <div class='tag'>O que tem no repositório</div>
         <h2>Código, testes e documentação abertos</h2>
         <ul class='pontos grande' style='margin-top:44px'>
           <li>Pipeline Bronze → Silver → Gold em Python e SQL, com carga numa única transação</li>
@@ -232,10 +227,10 @@ def slides() -> list[str]:
           <li>Medidas DAX e RLS do Power BI como referência (ainda não validadas no Desktop)</li>
         </ul>
         <div class='chips'><span>PostgreSQL</span><span>Python</span><span>pandas</span><span>SQLAlchemy</span><span>Streamlit</span><span>pytest</span></div>
-        <div class='stats' style='margin-top:56px'>
-          <div class='card'><div class='v' style='font-size:68px; color:#5B5BD6'>102</div><div class='f'>testes automatizados passando no CI</div></div>
-          <div class='card'><div class='v' style='font-size:68px; color:#5B5BD6'>10</div><div class='f'>motivos de erro auditados</div></div>
-          <div class='card'><div class='v' style='font-size:68px; color:#5B5BD6'>3</div><div class='f'>formatos de ERP padronizados</div></div>
+        <div class='stats' style='margin-top:64px'>
+          <div class='card'><div class='v' style='font-size:84px; color:#5B5BD6'>102</div><div class='f'>testes automatizados passando no CI</div></div>
+          <div class='card'><div class='v' style='font-size:84px; color:#5B5BD6'>10</div><div class='f'>motivos de erro auditados</div></div>
+          <div class='card'><div class='v' style='font-size:84px; color:#5B5BD6'>3</div><div class='f'>formatos de ERP padronizados</div></div>
         </div>
       </div>
       {rodape(7, total)}
@@ -244,7 +239,6 @@ def slides() -> list[str]:
     # 8. Repositório no GitHub
     s.append(pagina(f"""
       <div class='pad'>
-        <div class='tag'>Está no GitHub</div>
         <h2>Clone, rode e confira os testes</h2>
         <img class='shot' src='capturas/github_repositorio.png' style='width:940px; margin-top:34px'>
         <div class='dest' style='margin-top:30px; font-size:34px'>Link do repositório nos comentários.<br><span>Todos os dados são sintéticos.</span></div>

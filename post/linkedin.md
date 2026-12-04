@@ -43,7 +43,7 @@ O dashboard é em Streamlit. A pasta `powerbi/` traz as medidas DAX e o desenho 
 2. Fluxo do dado: três ERPs e planilhas entram no Bronze (49.470 linhas de item), passam pela Silver (47.671), com a quarentena ao lado, seguem para a Gold (45.546 linhas de venda) e chegam ao dashboard com RLS por filial.
 3. Quarentena: 1.799 linhas de item ficaram fora da Silver, com gráfico de registros por motivo de erro.
 4. Margem declarada pelas filiais contra a padronizada: Nordeste de 14,6% para 12,8%, Sudeste de 15,8% para 15,4% e Sul de 15,7% para 14,6%.
-5. Mesma página para a Diretoria (receita líquida de R$ 34,55 mi, 45.546 linhas visíveis) e para o gerente do Sul (R$ 9,63 mi, 12.846 linhas visíveis).
+5. Mesma página para a Diretoria (receita líquida de R$ 34,55 mi, 45.546 linhas visíveis) e para o gerente do Sul (R$ 9,63 mi, 12.846 linhas visíveis), com a política CREATE POLICY do PostgreSQL que filtra as linhas por filial.
 6. Dispersão de volume por margem percentual dos produtos, com os falsos campeões em vermelho no quadrante de alto volume e margem baixa.
 7. Conteúdo do repositório, as tecnologias usadas e três números: 102 testes passando no CI, 10 motivos de erro auditados e 3 formatos de ERP padronizados.
 8. Página pública do repositório no GitHub, com as pastas do projeto, e o aviso de que o link está nos comentários.

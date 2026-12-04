@@ -85,7 +85,7 @@ def main() -> None:
         pg.close()
 
         # Rentabilidade, janela completa
-        pg = abrir(ctx, base, "/rentabilidade", periodo="Janela completa")
+        pg = abrir(ctx, base, "/rentabilidade", periodo="Tudo")
         salvar(linha_de(pg, "Produtos classe A"), "rentabilidade_indicadores")
         salvar(secao(pg, "Volume × margem % por produto"), "rentabilidade_dispersao")
         pg.close()

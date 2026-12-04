@@ -1,5 +1,7 @@
 # Pipeline end-to-end de vendas: do dado sujo ao dashboard com acesso por filial
 
+[![CI](https://github.com/viniciusmariano-create/pipeline-vendas-end-to-end/actions/workflows/ci.yml/badge.svg)](https://github.com/viniciusmariano-create/pipeline-vendas-end-to-end/actions/workflows/ci.yml)
+
 Um dashboard bonito com dado sujo ou sem controle de acesso só espalha decisão errada mais rápido.
 Este projeto monta o caminho inteiro de uma distribuidora B2B fictícia, de três filiais que exportam o
 ERP cada uma do seu jeito até um dashboard em que cada gerente enxerga somente a sua filial.

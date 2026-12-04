@@ -33,7 +33,7 @@ Qual regra de negócio você já viu cada área calcular de um jeito diferente?
 
 ## Primeiro comentário
 
-Repositório com o pipeline, os testes, o dicionário de dados e o diagrama de arquitetura: LINK_DO_REPOSITORIO
+Repositório com o pipeline, os testes, o dicionário de dados e o diagrama de arquitetura: https://github.com/viniciusmariano-create/pipeline-vendas-end-to-end
 
 O dashboard é em Streamlit. A pasta `powerbi/` traz as medidas DAX e o desenho do RLS para quem quiser montar a versão em Power BI (ainda não validada no Desktop).
 

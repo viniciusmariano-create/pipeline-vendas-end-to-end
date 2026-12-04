@@ -129,6 +129,14 @@ def test_meu_acesso_descreve_o_que_o_usuario_enxerga(bi):
     assert len(consultar_como("intruso@outro.com", "SELECT * FROM gold.fn_meu_acesso()", engine=bi)) == 0
 
 
+def test_totais_da_carga_sao_so_da_diretoria(bi, carga):
+    # contagem de linhas por camada descreve a carga inteira, então não é exibida a quem vê uma filial
+    sql = f"SELECT count(*) n FROM governanca.tb_linhas_por_tabela WHERE carga_id = {carga['carga_id']}"
+    assert consultar_como(DIRETORIA, sql, engine=bi).n[0] > 0
+    for email in (SUL, INTERINO, "intruso@outro.com", None):
+        assert consultar_como(email, sql, engine=bi).n[0] == 0
+
+
 def test_auditoria_de_erros_tambem_respeita_a_filial(bi, carga):
     cid = carga["carga_id"]
     sql = f"SELECT DISTINCT id_filial FROM governanca.tb_auditoria_erros WHERE carga_id = {cid}"

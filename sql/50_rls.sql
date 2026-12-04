@@ -68,6 +68,12 @@ DROP POLICY IF EXISTS rls_filial ON governanca.tb_auditoria_erros;
 CREATE POLICY rls_filial ON governanca.tb_auditoria_erros FOR SELECT TO {{BI_USER}}
     USING (gold.fn_eh_diretoria() OR id_filial IN (SELECT gold.fn_filiais_permitidas()));
 
+-- Totais de linhas por camada descrevem a carga inteira (todas as filiais): só a Diretoria
+ALTER TABLE governanca.tb_linhas_por_tabela ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS rls_diretoria ON governanca.tb_linhas_por_tabela;
+CREATE POLICY rls_diretoria ON governanca.tb_linhas_por_tabela FOR SELECT TO {{BI_USER}}
+    USING (gold.fn_eh_diretoria());
+
 -- Privilégios do papel de consumo: só leitura, e nunca a tabela de regras
 GRANT USAGE ON SCHEMA gold, governanca TO {{BI_USER}};
 GRANT SELECT ON ALL TABLES IN SCHEMA gold TO {{BI_USER}};

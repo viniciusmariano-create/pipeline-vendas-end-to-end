@@ -268,7 +268,7 @@ def _gerar_vendas(rng, prod, preco, vend, cli, n_itens_alvo):
     inicio = np.array([MESES[i].start_time for i in mes_idx], dtype="datetime64[ns]")
     dias_mes = np.array([MESES[i].days_in_month for i in mes_idx])
     data = pd.to_datetime(inicio) + pd.to_timedelta(np.floor(rng.random(n_ped) * dias_mes), unit="D")
-    dow = np.asarray(data.dayofweek)
+    dow = np.asarray(data.day_of_week)
     data = data + pd.to_timedelta(np.where(dow == 5, 2, np.where(dow == 6, 1, 0)), unit="D")
     data = pd.DatetimeIndex(data).where(data <= FIM, FIM)
 

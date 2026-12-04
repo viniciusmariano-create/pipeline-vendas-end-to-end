@@ -28,12 +28,13 @@ if ctx.perfil is None:
                "e não aberta.", icon=":material/lock:")
 
 # --- carga e conciliação entre camadas ---------------------------------------------------------
-st.subheader("Última carga")
-d1, d2, d3 = st.columns(3)
-d1.metric("Carga", str(ctx.carga), border=True)
-d2.metric("Status", str(carga["status"]).capitalize(), border=True)
-d3.metric("Duração", f"{(carga['finalizado_em'] - carga['iniciado_em']).total_seconds():.0f} s", border=True,
-          help=f"Concluída em {carga['finalizado_em']:%d/%m/%Y %H:%M}.")
+st.header("Última carga")
+duracao = (carga["finalizado_em"] - carga["iniciado_em"]).total_seconds()
+concluida = pd.Timestamp(carga["finalizado_em"])
+if concluida.tzinfo is not None:                      # o banco guarda em UTC; a tela mostra o horário de Brasília
+    concluida = concluida.tz_convert("America/Sao_Paulo")
+st.markdown(f"**{str(carga['status']).capitalize()}** em {concluida:%d/%m/%Y às %H:%M} · "
+            f"duração de {duracao:.0f} s · carga `{ctx.carga}`")
 
 linhas = dados.linhas_por_camada(ctx.email, ctx.carga)
 aud = dados.auditoria(ctx.email, ctx.carga)
@@ -61,14 +62,33 @@ else:
                                 for c in ("Bronze", "Quarentena ou removidas", "Criadas por correção", "Silver")})
 
 # --- quarentena --------------------------------------------------------------------------------
-st.subheader("Quarentena e correções")
+MOTIVOS = {
+    "pedido_status_anterior_substituido": "Status de pedido substituído",
+    "item_duplicado": "Item duplicado",
+    "valor_unitario_nao_positivo": "Preço zero ou negativo",
+    "valor_unitario_nulo": "Preço nulo",
+    "id_produto_nulo": "Produto nulo",
+    "categoria_nao_reconhecida": "Categoria não reconhecida",
+    "pedido_invalido_ou_ausente": "Pedido inválido ou ausente",
+    "competencia_ausente_preenchida": "Custo de mês ausente preenchido",
+    "data_pedido_invalida_sem_alternativa": "Data inválida, sem alternativa",
+    "data_pedido_invalida_imputada": "Data inválida, imputada",
+    "item_origem_inexistente": "Devolução sem item de origem",
+}
+
+
+def motivo_legivel(codigo: str) -> str:
+    return MOTIVOS.get(codigo, codigo.replace("_", " ").capitalize())
+
+st.header("Quarentena e correções")
 if aud.empty:
     st.info("Nenhum registro de auditoria nas filiais liberadas para este usuário.")
 else:
     esq, dir_ = st.columns([3, 2])
     with esq.container(border=True):
-        ordem = aud.groupby("motivo").registros.sum().sort_values()
-        por_motivo = (aud.assign(severidade=aud.severidade.map({"CRITICO": "Crítico", "AVISO": "Aviso"}))
+        legivel = aud.assign(motivo=aud.motivo.map(motivo_legivel))
+        ordem = legivel.groupby("motivo").registros.sum().sort_values()
+        por_motivo = (legivel.assign(severidade=legivel.severidade.map({"CRITICO": "Crítico", "AVISO": "Aviso"}))
                       .pivot_table(index="motivo", columns="severidade", values="registros", aggfunc="sum", fill_value=0)
                       .reindex(ordem.index).reset_index())
         st.echarts_chart(
@@ -76,7 +96,7 @@ else:
                 "tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}},
                 "legend": {"top": 0},
                 "dataset": {"source": por_motivo},
-                "grid": {"left": 250, "right": 20, "top": 36},
+                "grid": {"left": 215, "right": 24, "top": 36},
                 "xAxis": {"axisLabel": {"formatter": "compact"}},
                 "yAxis": {"type": "category"},
                 "series": [{"type": "bar", "stack": "t", "name": s, "encode": {"x": s, "y": "motivo"},
@@ -100,13 +120,13 @@ else:
                                     "registros": st.column_config.NumberColumn("Registros", format="localized")})
 
 # --- reconciliação de margem -------------------------------------------------------------------
-st.subheader("Reconciliação de margem")
+st.header("Reconciliação de margem")
 rec = dados.reconciliacao(ctx.email, ctx.carga)
 if rec.empty:
     st.info("Sem dados para reconciliar.")
 else:
     st.caption("Margem de contribuição % como cada filial declarava (imposto e devolução do seu jeito) "
-               "contra a margem com a regra única da Gold.")
+               "contra a margem com a regra única da Gold.")
     graf = rec.assign(**{"Declarada": rec.margem_pct_declarada.map(pct), "Padronizada": rec.margem_pct_padrao.map(pct),
                          "Diferença": ((rec.margem_pct_padrao - rec.margem_pct_declarada) * 100).map(
                              lambda v: f"{num(v, 1)} p.p.")})

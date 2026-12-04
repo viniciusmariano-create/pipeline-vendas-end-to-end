@@ -38,6 +38,7 @@ c2.metric("Falsos campeões", num(len(falsos)), border=True,
           delta=f"{pct(falsos.receita_liquida.sum() / df.receita_liquida.sum())} da receita", delta_color="off", delta_arrow="off",
           help="Entre os 20% de maior volume, com margem % abaixo de metade da média do recorte.")
 c3.metric("Margem média do recorte", pct(media), border=True,
+          delta=f"piso de falso campeão: {pct(limite_margem)}", delta_color="off", delta_arrow="off",
           help="Margem de contribuição ÷ receita líquida de todos os produtos do recorte.")
 
 # --- dispersão volume × margem % ---------------------------------------------------------------
@@ -48,9 +49,10 @@ graf = df.assign(**{
     "Receita líquida": df.receita_liquida.map(brl), "Margem": df.margem.map(brl),
 })
 grupos = ["Classe A", "Classe B", "Classe C", "Falso campeão"]
-cores = {"Falso campeão": "#DC2626"}
+# o vermelho é reservado ao falso campeão; A, B e C são tons da mesma família, do forte ao neutro
+cores = {"Classe A": "#5B5BD6", "Classe B": "#A5A8EE", "Classe C": "#B9BAC6", "Falso campeão": "#DC2626"}
 with st.container(border=True):
-    st.subheader("Volume × margem % por produto")
+    st.header("Volume × margem % por produto")
     st.caption("O quadrante inferior direito concentra o que vende muito e rende pouco.")
     st.echarts_chart(
         {
@@ -67,9 +69,10 @@ with st.container(border=True):
                 {
                     "type": "scatter", "name": g, "datasetIndex": i + 1, "symbolSize": 16 if g == "Falso campeão" else 9,
                     "encode": {"x": "volume", "y": "margem_pct", "tooltip": ["Produto", "categoria", "Volume", "Margem %", "Receita líquida"]},
-                    **({"itemStyle": {"color": cores[g]}} if g in cores else {}),
+                    "itemStyle": {"color": cores[g]},
                     **({
-                        "markLine": {"symbol": "none", "silent": True, "data": [
+                        "markLine": {"symbol": "none", "silent": True, "precision": 6,
+                                     "lineStyle": {"color": "#71727F", "type": "dashed"}, "data": [
                             {"yAxis": limite_margem, "label": {"formatter": "50% da margem média"}},
                             {"xAxis": limite_volume, "label": {"formatter": "top 20% em volume"}},
                         ]},
@@ -84,7 +87,7 @@ with st.container(border=True):
     )
 
 # --- tabela ABC --------------------------------------------------------------------------------
-st.subheader("Curva ABC por produto")
+st.header("Curva ABC por produto")
 f1, f2 = st.columns([2, 1])
 classes = f1.segmented_control("Classe", ["A", "B", "C"], selection_mode="multi", default=["A", "B", "C"], key="classes")
 so_falsos = f2.toggle("Só falsos campeões", key="so_falsos")
@@ -100,17 +103,17 @@ st.dataframe(
     tab, hide_index=True, height=420,
     alt="Produtos ordenados pela margem de contribuição, com classe ABC e indicação de falso campeão",
     column_config={
-        "rank_margem": st.column_config.NumberColumn("# margem", format="%d", width=70),
-        "classe_abc": st.column_config.TextColumn("Classe", width=60),
-        "falso_campeao": st.column_config.TextColumn("Falso campeão", width=110),
-        "id_produto": st.column_config.TextColumn("Código", width=70),
-        "descricao": st.column_config.TextColumn("Produto", width=170),
-        "volume": st.column_config.NumberColumn("Volume", format="localized", width=80),
-        "rank_volume": st.column_config.NumberColumn("# volume", format="%d", width=75),
-        "receita_liquida": st.column_config.NumberColumn("Receita líquida", format="localized", width=115),
-        "margem": st.column_config.NumberColumn("Margem", format="localized", width=90),
-        "margem_pct": st.column_config.NumberColumn("Margem %", format="percent", width=85),
-        "perc_acumulado": st.column_config.NumberColumn("% acum. margem", format="percent", width=120),
+        "rank_margem": st.column_config.NumberColumn("# margem", format="%d", width=72),
+        "classe_abc": st.column_config.TextColumn("Classe", width=62),
+        "falso_campeao": st.column_config.TextColumn("Falso campeão", width=108),
+        "id_produto": st.column_config.TextColumn("Código", width=68),
+        "descricao": st.column_config.TextColumn("Produto"),
+        "volume": st.column_config.NumberColumn("Volume", format="localized", width=76),
+        "rank_volume": st.column_config.NumberColumn("# volume", format="%d", width=74),
+        "receita_liquida": st.column_config.NumberColumn("Receita líquida", format="localized", width=112),
+        "margem": st.column_config.NumberColumn("Margem", format="localized", width=88),
+        "margem_pct": st.column_config.NumberColumn("Margem %", format="percent", width=82),
+        "perc_acumulado": st.column_config.NumberColumn("% acum. margem", format="percent", width=124),
     },
 )
 st.caption(f"{num(len(tab))} de {num(len(df))} produtos. Valores em reais; margem % sobre a receita líquida do produto.")

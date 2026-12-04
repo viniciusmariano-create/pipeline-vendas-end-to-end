@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -49,11 +50,19 @@ def garantir_papel_bi() -> None:
     eng.dispose()
 
 
-def executar_script(conn: Connection, nome_arquivo: str) -> None:
-    """Executa um arquivo de sql/ inteiro (vários comandos) dentro da transação atual."""
+def executar_script(conn: Connection, nome_arquivo: str, variaveis: dict[str, str] | None = None) -> None:
+    """Executa um arquivo de sql/ inteiro (vários comandos) dentro da transação atual.
+
+    `variaveis` substitui tokens {{NOME}} por identificadores (validados, nunca valores livres).
+    """
     caminho: Path = DIR_SQL / nome_arquivo
+    sql = caminho.read_text(encoding="utf-8")
+    for chave, valor in (variaveis or {}).items():
+        if not re.fullmatch(r"[a-z_][a-z0-9_]*", valor):
+            raise ValueError(f"identificador inválido para {{{{{chave}}}}}: {valor!r}")
+        sql = sql.replace("{{" + chave + "}}", valor)
     # o psycopg trata '%' como placeholder; nos scripts ele é sempre literal (comentários, LIKE)
-    conn.exec_driver_sql(caminho.read_text(encoding="utf-8").replace("%", "%%"))
+    conn.exec_driver_sql(sql.replace("%", "%%"))
 
 
 def gravar_df(df: pd.DataFrame, conn: Connection, schema: str, tabela: str, **kw) -> int:

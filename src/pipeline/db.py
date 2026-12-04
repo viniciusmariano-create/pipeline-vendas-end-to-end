@@ -52,7 +52,8 @@ def garantir_papel_bi() -> None:
 def executar_script(conn: Connection, nome_arquivo: str) -> None:
     """Executa um arquivo de sql/ inteiro (vários comandos) dentro da transação atual."""
     caminho: Path = DIR_SQL / nome_arquivo
-    conn.exec_driver_sql(caminho.read_text(encoding="utf-8"))
+    # o psycopg trata '%' como placeholder; nos scripts ele é sempre literal (comentários, LIKE)
+    conn.exec_driver_sql(caminho.read_text(encoding="utf-8").replace("%", "%%"))
 
 
 def gravar_df(df: pd.DataFrame, conn: Connection, schema: str, tabela: str, **kw) -> int:

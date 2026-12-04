@@ -19,6 +19,7 @@ from sqlalchemy.engine import Connection
 from . import db
 from .bronze import carregar_bronze
 from .config import DIR_RAW, url_etl
+from .gold import construir_gold
 from .silver import transformar_silver
 
 
@@ -73,6 +74,11 @@ def executar(gerar: bool = False, recriar: bool = False) -> dict:
             silver = transformar_silver(conn, carga_id)
             _registrar_linhas(conn, carga_id, "SILVER", silver)
             resumo["silver"] = silver
+
+            print("[3/4] gold ...")
+            gold = construir_gold(conn)
+            _registrar_linhas(conn, carga_id, "GOLD", gold)
+            resumo["gold"] = gold
 
             resumo["quarentena"] = conn.execute(text(
                 "SELECT count(*) FROM governanca.tb_auditoria_erros WHERE carga_id = :c AND acao = 'QUARENTENA'"),

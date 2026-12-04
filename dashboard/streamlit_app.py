@@ -14,6 +14,7 @@ from contexto import PERIODOS, Contexto, janela
 
 RAIZ = Path(__file__).resolve().parents[1]
 NAO_CADASTRADO = "intruso@outro.com"
+ROTULO_PERIODO = {"Últimos 6 meses": "6", "Últimos 12 meses": "12", "Janela completa": "Tudo"}
 
 st.set_page_config(page_title="Vendas | Pipeline End-to-End", page_icon=":material/monitoring:", layout="wide")
 
@@ -51,8 +52,9 @@ filiais = dados.filiais_visiveis(email, carga_id)
 
 # --- filtros compartilhados --------------------------------------------------------------------
 with st.sidebar:
-    periodo = st.segmented_control("Período", list(PERIODOS), default="Últimos 12 meses", required=True,
-                                   key="periodo", help="Meses fechados, terminando no último mês com dado.")
+    periodo = st.segmented_control("Período, em meses", list(PERIODOS), default="Últimos 12 meses", required=True,
+                                   key="periodo", help="Meses fechados, terminando no último mês com dado.",
+                                   format_func=lambda p: ROTULO_PERIODO[p])      # curtos para caber numa linha
     nomes = dict(zip(filiais.filial, filiais.id_filial))
     escolha = st.selectbox("Filial", ["Todas as que posso ver", *nomes], key="filial", disabled=len(nomes) < 2,
                            help="O filtro só restringe a tela. Quem decide o que pode ser visto é o RLS do banco.")
@@ -66,7 +68,7 @@ st.session_state["ctx"] = Contexto(
 )
 
 with st.sidebar:
-    st.caption(f"Carga {carga_id} · dados sintéticos de uma distribuidora fictícia.")
+    st.caption(f"Carga {carga_id}. Dados sintéticos.")
 
 pagina = st.navigation(
     [

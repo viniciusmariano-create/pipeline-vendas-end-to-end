@@ -1,20 +1,25 @@
-# BI dashboard dual light/dark Streamlit theme
-# Indigo primary, Geist fonts, compact bold metric values, and tight padding for
-# KPI and card layouts; the settings appearance toggle stays available.
-# Categorical palettes were checked for color-vision deficiencies in both modes
-# (adjacent pairs; the first three slots also pass all pairs, for scatter charts).
+# Tema do dashboard (claro e escuro) em Streamlit.
+# Índigo como cor primária, IBM Plex Sans (e Plex Mono para código), valores de métrica
+# compactos e espaçamento justo para KPIs e cartões; o seletor de aparência continua disponível.
+# As paletas categóricas foram checadas para daltonismo nos dois modos
+# (pares adjacentes; as três primeiras posições também passam em todos os pares, para dispersão).
+
+[client]
+# Esconde o botão "Deploy" e o menu de desenvolvedor: o app é uma demonstração, não um app em edição.
+toolbarMode = "minimal"
 
 [theme]
-font = "'Geist':https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
-headingFont = "'Geist':https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
-codeFont = "'Geist Mono':https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap"
+font = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+headingFont = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
 baseFontSize = 14
 baseFontWeight = 400
 codeFontSize = "13px"
-headingFontSizes = ["28px", "20px", "16px", "15px", "14px", "12px"]
-headingFontWeights = [650, 600, 600, 600, 500, 500]
+# h1 = título da página, h2 = seção (st.header), h3 = subseção
+headingFontSizes = ["28px", "17px", "15px", "15px", "14px", "12px"]
+headingFontWeights = [600, 600, 600, 600, 500, 500]
 metricValueFontSize = "1.85rem"
-metricValueFontWeight = 650
+metricValueFontWeight = 600
 baseRadius = "0.75rem"
 buttonRadius = "0.6rem"
 showWidgetBorder = true

@@ -1,6 +1,6 @@
 # Post do LinkedIn
 
-Formato: carrossel em PDF (`carrossel/carrossel.pdf`, 7 slides, 1080×1350). Os PNGs estão em `carrossel/`.
+Formato: carrossel em PDF (`carrossel/carrossel.pdf`, 8 slides, 1080×1350). Os PNGs estão em `carrossel/`.
 
 ## Texto
 
@@ -45,4 +45,5 @@ O dashboard é em Streamlit. A pasta `powerbi/` traz as medidas DAX e o desenho 
 4. Margem declarada pelas filiais contra a padronizada: Nordeste de 14,6% para 12,8%, Sudeste de 15,8% para 15,4% e Sul de 15,7% para 14,6%.
 5. Mesma página para a Diretoria (receita líquida de R$ 34,55 mi, 45.546 linhas visíveis) e para o gerente do Sul (R$ 9,63 mi, 12.846 linhas visíveis).
 6. Dispersão de volume por margem percentual dos produtos, com os falsos campeões em vermelho no quadrante de alto volume e margem baixa.
-7. Conteúdo do repositório e as tecnologias usadas.
+7. Conteúdo do repositório, as tecnologias usadas e três números: 102 testes passando no CI, 10 motivos de erro auditados e 3 formatos de ERP padronizados.
+8. Página pública do repositório no GitHub, com as pastas do projeto, e o aviso de que o link está nos comentários.

@@ -5,6 +5,7 @@ Os números dos slides vêm da execução do pipeline com a semente 42 (README e
 
 Uso:
     python post/carrossel/capturas.py        # com o dashboard no ar
+    python post/carrossel/captura_github.py  # página pública do repositório
     python post/carrossel/montar_slides.py
 """
 from __future__ import annotations
@@ -89,7 +90,7 @@ def preparar_capa() -> Path:
 
 
 def slides() -> list[str]:
-    total = 7
+    total = 8
     capa = preparar_capa().name
     s = []
 
@@ -231,9 +232,24 @@ def slides() -> list[str]:
           <li>Medidas DAX e RLS do Power BI como referência (ainda não validadas no Desktop)</li>
         </ul>
         <div class='chips'><span>PostgreSQL</span><span>Python</span><span>pandas</span><span>SQLAlchemy</span><span>Streamlit</span><span>pytest</span></div>
-        <div class='dest' style='margin-top:40px; font-size:34px'>Link do repositório nos comentários.<br><span>Todos os dados são sintéticos.</span></div>
+        <div class='stats' style='margin-top:56px'>
+          <div class='card'><div class='v' style='font-size:68px; color:#5B5BD6'>102</div><div class='f'>testes automatizados passando no CI</div></div>
+          <div class='card'><div class='v' style='font-size:68px; color:#5B5BD6'>10</div><div class='f'>motivos de erro auditados</div></div>
+          <div class='card'><div class='v' style='font-size:68px; color:#5B5BD6'>3</div><div class='f'>formatos de ERP padronizados</div></div>
+        </div>
       </div>
       {rodape(7, total)}
+    """))
+
+    # 8. Repositório no GitHub
+    s.append(pagina(f"""
+      <div class='pad'>
+        <div class='tag'>Está no GitHub</div>
+        <h2>Clone, rode e confira os testes</h2>
+        <img class='shot' src='capturas/github_repositorio.png' style='width:940px; margin-top:34px'>
+        <div class='dest' style='margin-top:30px; font-size:34px'>Link do repositório nos comentários.<br><span>Todos os dados são sintéticos.</span></div>
+      </div>
+      {rodape(8, total)}
     """))
     return s
 

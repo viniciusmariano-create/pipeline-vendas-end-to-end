@@ -21,4 +21,5 @@ def construir_gold(conn: Connection) -> dict[str, int]:
     regras["id_filial"] = regras["id_filial"].astype("Int16")
     gravar_df(regras, conn, "gold", "dim_seguranca_rls")
 
+    executar_script(conn, "40_metricas.sql")
     return {t: conn.execute(text(f"SELECT count(*) FROM gold.{t}")).scalar() for t in TABELAS_GOLD}

@@ -469,7 +469,7 @@ def _exportar_filial(rng, filial: str, f: dict, ped, it, dev) -> dict:
     cont["itens_duplicados"] = n_dup
 
     # devoluções
-    d = dev[dev.id_filial == f["id_filial"]]
+    d = dev[dev.id_filial == f["id_filial"]].reset_index(drop=True)
     devs = pd.DataFrame(dict(
         num_devolucao=d.num_devolucao, data_devolucao=d.data_devolucao.dt.strftime(f["fmt_data"]),
         num_pedido_origem=d.num_pedido_origem, num_item_origem=d.num_item_origem.astype(str),

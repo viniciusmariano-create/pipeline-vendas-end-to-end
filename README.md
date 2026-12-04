@@ -141,9 +141,16 @@ dashboard/      aplicativo Streamlit (3 páginas) e consultas
 data/referencia seeds versionados: filiais, canais, alíquotas, cidades e regras de acesso
 tests/          pytest: regras, qualidade, métricas, RLS e dashboard
 docs/           arquitetura e dicionário de dados
+powerbi/        medidas DAX e desenho do RLS para uma versão em Power BI (referência, não validada)
 ```
 
 Documentação complementar: [arquitetura](docs/arquitetura.md) e [dicionário de dados](docs/dicionario_dados.md).
+
+### Power BI
+
+A entrega que roda e foi testada é o dashboard em Streamlit. A pasta [`powerbi/`](powerbi/) traz as medidas DAX
+(incluindo a Curva ABC) e o RLS dinâmico com `USERPRINCIPALNAME()` para quem quiser montar a versão em Power BI.
+Ela **não foi validada no Power BI Desktop**: as fórmulas espelham o SQL, mas precisam ser conferidas antes de uso.
 
 ## Limitações
 

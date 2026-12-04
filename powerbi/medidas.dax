@@ -1,0 +1,112 @@
+// =====================================================================================
+// Medidas DAX de referência para a camada Gold deste projeto.
+//
+// STATUS: NÃO VALIDADAS NO POWER BI DESKTOP.
+// Foram escritas para espelhar, medida a medida, o que o PostgreSQL calcula (sql/30_gold.sql e
+// sql/40_metricas.sql) e esse cálculo é o que os testes automatizados conferem. Ao montar o
+// modelo no Power BI, compare os totais com o dashboard em Streamlit e com as views SQL.
+//
+// Tabelas esperadas (nomes iguais aos da Gold): fato_vendas, fato_metas, dim_calendario,
+// dim_produto, dim_cliente, dim_vendedor, dim_filial, dim_canal.
+// =====================================================================================
+
+
+// ---------------------------------------------------------------- componentes
+
+Receita Bruta = SUM ( fato_vendas[receita_bruta] )
+
+Descontos = SUM ( fato_vendas[desconto] )
+
+// Valor devolvido (positivo). Entra como linha própria em fato_vendas, na data da devolução.
+Devoluções = SUM ( fato_vendas[devolucao] )
+
+// Imposto pela regra única (alíquota da categoria). Nas devoluções a coluna é negativa (estorno).
+Impostos = SUM ( fato_vendas[imposto] )
+
+CMV = SUM ( fato_vendas[cmv] )
+
+Frete = SUM ( fato_vendas[frete] )
+
+Comissão = SUM ( fato_vendas[comissao] )
+
+
+// ---------------------------------------------------------------- métricas de negócio
+
+Receita Líquida =
+[Receita Bruta] - [Descontos] - [Devoluções] - [Impostos]
+
+Margem de Contribuição =
+[Receita Líquida] - [CMV] - [Frete] - [Comissão]
+
+Margem de Contribuição % =
+DIVIDE ( [Margem de Contribuição], [Receita Líquida] )
+
+Meta de Receita = SUM ( fato_metas[meta_receita] )
+
+// Meta zerada ou ausente devolve vazio, nunca erro.
+// A meta é mensal (fato_metas.id_data é o 1º dia do mês): use ano_mes ou mês no eixo, não o dia.
+Atingimento de Meta =
+DIVIDE ( [Receita Líquida], [Meta de Receita] )
+
+
+// ---------------------------------------------------------------- Curva ABC pela margem
+
+// Unidades vendidas menos as devolvidas
+Volume Líquido =
+SUM ( fato_vendas[quantidade] ) - SUM ( fato_vendas[quantidade_devolvida] )
+
+// Parte da margem positiva que já foi "consumida" pelos produtos que têm mais margem que o atual.
+// ALLSELECTED mantém o que o usuário escolheu nos filtros (período, filial, categoria)
+// e ignora só a linha do produto corrente.
+Margem Acumulada Antes % =
+VAR _ProdutosComMargem =
+    FILTER (
+        ADDCOLUMNS (
+            ALLSELECTED ( dim_produto[id_produto] ),
+            "Margem", [Margem de Contribuição]
+        ),
+        [Margem] > 0
+    )
+VAR _MargemAtual = [Margem de Contribuição]
+VAR _TotalPositivo = SUMX ( _ProdutosComMargem, [Margem] )
+VAR _AcumuladoAntes =
+    SUMX ( FILTER ( _ProdutosComMargem, [Margem] > _MargemAtual ), [Margem] )
+RETURN
+    DIVIDE ( _AcumuladoAntes, _TotalPositivo )
+
+// A: ainda cabe nos primeiros 80% da margem; B: até 95%; C: o resto. Margem <= 0 é sempre C.
+Classe ABC =
+VAR _Margem = [Margem de Contribuição]
+VAR _Antes = [Margem Acumulada Antes %]
+RETURN
+    IF (
+        ISBLANK ( _Margem ),
+        BLANK (),
+        IF (
+            _Margem <= 0,
+            "C",
+            SWITCH ( TRUE (), _Antes < 0.80, "A", _Antes < 0.95, "B", "C" )
+        )
+    )
+
+// "Falso campeão": entre os 20% de maior volume, mas com margem % abaixo de metade da média do recorte.
+Falso Campeão =
+VAR _Volume = [Volume Líquido]
+VAR _ProdutosComVenda =
+    FILTER ( ALLSELECTED ( dim_produto[id_produto] ), NOT ISBLANK ( [Volume Líquido] ) )
+VAR _TotalProdutos = COUNTROWS ( _ProdutosComVenda )
+VAR _ComVolumeIgualOuMaior =
+    COUNTROWS ( FILTER ( _ProdutosComVenda, [Volume Líquido] >= _Volume ) )
+VAR _MargemMediaPct =
+    DIVIDE (
+        CALCULATE ( [Margem de Contribuição], ALLSELECTED ( dim_produto ) ),
+        CALCULATE ( [Receita Líquida], ALLSELECTED ( dim_produto ) )
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( _Volume )
+            && DIVIDE ( _ComVolumeIgualOuMaior, _TotalProdutos ) <= 0.20
+            && [Margem de Contribuição %] < 0.5 * _MargemMediaPct,
+        1,
+        0
+    )

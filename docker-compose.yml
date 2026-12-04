@@ -1,0 +1,23 @@
+# PostgreSQL local para o pipeline. Uso:
+#   cp .env.example .env   (e ajuste as senhas)
+#   docker compose up -d
+services:
+  postgres:
+    image: postgres:17
+    container_name: vendas_dw
+    environment:
+      POSTGRES_DB: ${DB_NAME:-vendas_dw}
+      POSTGRES_USER: ${DB_USER:-etl_owner}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-etl_owner} -d ${DB_NAME:-vendas_dw}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

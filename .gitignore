@@ -1,0 +1,25 @@
+# Ambiente e segredos
+.venv/
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Dados gerados (reproduzíveis com `python -m src.pipeline.gerar_dados`)
+data/raw/
+
+# Saídas locais
+.streamlit/secrets.toml
+.playwright/
+*.log
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
